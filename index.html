@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Artem Jheleznov — Video Editor</title>
+  <meta name="description" content="Short-form and long-form video editing for creators and brands. Reels, Shorts, TikTok, YouTube, UGC and Meta ads." />
+  <meta property="og:title" content="Artem Jheleznov — Video Editor" />
+  <meta property="og:description" content="Short-form and long-form video editing for creators and brands." />
+  <meta property="og:image" content="assets/artem.jpg" />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Artem Jheleznov, home">
+      <b>Artem Jheleznov</b><span>Video Editor</span>
+    </a>
+    <nav class="pill" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-link" href="https://www.linkedin.com/in/jheleznov-artem/" target="_blank" rel="noopener">LinkedIn <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      <a class="btn btn-small" href="#contact">Contact me</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="window">
+      <div class="window-bar" aria-hidden="true">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="window-plus">+</span>
+      </div>
+
+      <!-- HERO -->
+      <section class="hero">
+        <img class="hero-photo" src="assets/artem.jpg" alt="Portrait of Artem Jheleznov" width="400" height="400" />
+        <div class="hero-copy">
+          <h1>Artem Jheleznov — <em>Video Editor</em></h1>
+          <p class="hero-lede"><strong>Short-form and long-form video editing for creators and brands.</strong><br />Reels · Shorts · TikTok · YouTube · UGC &amp; Meta ads</p>
+          <div class="hero-links">
+            <a class="link-pill" href="mailto:artem3766@gmail.com"><span aria-hidden="true">✉️</span> artem3766@gmail.com</a>
+            <a class="link-pill" href="https://t.me/Dashrs" target="_blank" rel="noopener"><span aria-hidden="true">💬</span> Telegram @Dashrs</a>
+            <a class="link-pill" href="https://www.linkedin.com/in/jheleznov-artem/" target="_blank" rel="noopener"><span aria-hidden="true">🔗</span> LinkedIn</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section id="work" class="section">
+        <div class="section-head">
+          <h2>Portfolio</h2>
+          <div class="chips" id="chips" aria-label="Format"></div>
+        </div>
+        <div id="groups" aria-live="polite"></div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" class="section">
+        <h2>Services</h2>
+        <div class="services">
+          <article><h3>Video editing</h3><p>Short and long-form, built around retention: tight hooks, clean pacing, no dead air.</p></article>
+          <article><h3>Color grading</h3><p>Clean, consistent looks that keep a channel or a campaign recognisable.</p></article>
+          <article><h3>Motion graphics</h3><p>After Effects animation, kinetic captions and on-screen explainers.</p></article>
+          <article><h3>Sound design</h3><p>Music-synced cuts, risers, whooshes and transitions that land on the beat.</p></article>
+        </div>
+        <p class="also">Also available: long-form to short-form repurposing, animated subtitles and YouTube thumbnails.</p>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="section about">
+        <img class="about-photo" src="assets/artem.jpg" alt="" width="400" height="400" loading="lazy" />
+        <div>
+          <h2>About</h2>
+          <p class="about-lead">I'm a video editor and content creator focused on Reels, Shorts, TikTok and YouTube. I run my own channels, so I know what keeps people watching — and what makes them leave.</p>
+          <p>With a background in software development, I communicate clearly and fit easily into technical or remote-first teams.</p>
+          <dl class="facts">
+            <div><dt>Tools</dt><dd>Premiere Pro, After Effects, DaVinci Resolve, CapCut, Photoshop</dd></div>
+            <div><dt>Strengths</dt><dd>Narrative-driven editing, color grading, motion graphics, sound design</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact">
+        <h2>Have footage? Let's turn it into something people <em>watch to the end.</em></h2>
+        <div class="contact-links">
+          <div class="email-row">
+            <a href="mailto:artem3766@gmail.com">artem3766@gmail.com</a>
+            <button class="copy" id="copyEmail" type="button">Copy email</button>
+          </div>
+          <a href="https://t.me/Dashrs" target="_blank" rel="noopener">Telegram @Dashrs</a>
+          <a href="https://www.linkedin.com/in/jheleznov-artem/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span>© <span id="year"></span> Artem Jheleznov</span>
+        <a href="#top">Back to top</a>
+      </footer>
+    </div>
+  </main>
+
+  <!-- VIDEO MODAL -->
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <p class="modal-cat" id="modalCat"></p>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button class="close" id="modalClose" type="button" aria-label="Close video">✕</button>
+      </div>
+      <div class="player" id="player"></div>
+      <p class="modal-foot">Video not loading? <a id="modalOpen" href="#" target="_blank" rel="noopener">Open it in Google Drive</a></p>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
