@@ -3,7 +3,17 @@
 Static site: `index.html`, `style.css`, `app.js`, `assets/`. No build step.
 
 ## Edit content
-All videos live in the `VIDEOS` list at the top of `app.js`. To add one, copy a line and paste the Google Drive file id (the part after `/file/d/`). Make sure each Drive file is shared as **Anyone with the link → Viewer**, otherwise it won't play or show a thumbnail.
+All videos live in `videos.json`. Edit them with the local admin:
+```
+node tools/dev-server.mjs
+```
+then open http://localhost:8000/admin. There you can add a video (paste its Google Drive link),
+rename it, change its category, reorder, archive or remove it. New videos get their hover preview automatically.
+Archived videos are hidden from the live site and shown in an **Archived** tab only on localhost.
+
+The admin only edits files on your computer. To publish, commit and push.
+
+Make sure each Drive file is shared as **Anyone with the link → Viewer**, otherwise it won't play or show a thumbnail.
 
 ## Run locally
 ```

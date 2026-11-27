@@ -48,6 +48,7 @@
         <button class="dp-btn primary" data-run="missing" type="button">Generate missing</button>
         <button class="dp-btn" data-run="all" type="button">Redo all</button>
         <button class="dp-btn" data-reload type="button" hidden>Reload page</button>
+        <a class="dp-btn" href="/admin" target="_blank" rel="noopener" style="text-decoration:none">Open admin ↗</a>
       </div>
       <pre class="dp-log"></pre>
     </div>

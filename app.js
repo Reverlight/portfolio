@@ -1,70 +1,40 @@
 /* ============================================================
-   Content — edit this list to add or change videos.
-   id = Google Drive file id (the part after /file/d/)
+   Content lives in videos.json. Edit it with the local admin:
+     node tools/dev-server.mjs  ->  http://localhost:8000/admin
    ============================================================ */
-const CATEGORIES = {
-  talking:  { name: "Talking head",    color: "var(--c-talking)" },
-  faceless: { name: "Faceless",        color: "var(--c-faceless)" },
-  ugc:      { name: "UGC ads",         color: "var(--c-ugc)" },
-  meta:     { name: "Meta ads",        color: "var(--c-meta)" },
-  podcast:  { name: "Podcast",         color: "var(--c-podcast)" },
-  motion:   { name: "Motion graphics", color: "var(--c-motion)" },
-  car:      { name: "Car edits",       color: "var(--c-car)" },
-  vsl:      { name: "VSL UGC",         color: "var(--c-vsl)" },
-  gaming:   { name: "Gaming",          color: "var(--c-gaming)" },
-};
+let CATEGORIES = {};
+let VIDEOS = { long: [], short: [], archived: [] };
+// true only when served by tools/dev-server.mjs (shows archived videos)
+const DEV = window.PORTFOLIO_DEV === true;
 
-const VIDEOS = {
-  short: [
-    { cat: "talking",  id: "1WpcgGln2euytrUNKoQx7dLABxDVSPrSO", title: "Content creation advice" },
-    { cat: "talking",  id: "1hyDlO08PuQ76V9HrI0igsGbMLBDGOiWS", title: "Private investigator career advice" },
-    { cat: "talking",  id: "1xBbpjhYJSrppZIBzB4yMxmdHlAxL70bN", title: "Talking head, example 3" },
-    { cat: "talking",  id: "1CHbfaVKG7CgKbGLLTgsf9IHSfEAES5Tu", title: "Talking head, example 4" },
-    { cat: "faceless", id: "1krodsDShRD9lS9wnfNxsqHHxRab9uFGP", title: "History video" },
-    { cat: "faceless", id: "1Citi-d1f4V5nEzpghklTbXWIaeXTKZ1o", title: "Educational self-development" },
-    { cat: "faceless", id: "1iOMq4eh2nKbBRMZeWeR3K_ztFl9jsVGj", title: "AI avatar tech video 1" },
-    { cat: "faceless", id: "1n65Gz27RY8IKgSerF7EomZGvE6G7eVP2", title: "AI avatar tech video 2" },
-    { cat: "ugc",      id: "1IXGAb9pBPk-YadQS6J6xpms2Rf3usp9j", title: "UGC ad" },
-    { cat: "ugc",      id: "1IxLipw5VW9x-taJDAWb5BaRFNbr56l8I", title: "UGC AI video" },
-    { cat: "ugc",      id: "1yF4tpUOiS0FKrRaotdh2d2Z4wHp3xdjt", title: "AI bag ad" },
-    { cat: "meta",     id: "1YEBV5shDXoyKeYTy7CCChG4ScIRGB8tD", title: "Heart pills ad" },
-    { cat: "podcast",  id: "1xRJT9__DJQ-B2cwX83sIHZVJqoqvX1VN", title: "Podcast clip" },
-    { cat: "motion",   id: "1nTAdjIgklrOZ50r-dTXBtNIOKwyhc6bE", title: "Motion graphics reel" },
-    { cat: "car",      id: "1dyg9EwF199SjzgKlyF5LyyWT38XzznYs", title: "Car edit" },
-    { cat: "vsl",      id: "148wP2hF9nUGVlqcmt42p1Bb0POnIdtOO", title: "VSL UGC" },
-    { cat: "gaming",   id: "1uzPsjSJBSAKvM4wkCuxXhf2XnIOjYYvw", title: "Minecraft edit" },
-    { cat: "gaming",   id: "152-ioMx1vfwjp3XLwC5OVk0JliW8Sndr", title: "Vintage Story edit" },
-  ],
-  long: [
-    { cat: "talking",  id: "1BcAZtYtA-EolpbRp1FPkK6-d6Bbw2gqS", title: "Talking head long-form" },
-    { cat: "talking",  id: "14Tmfhw9mNcnwDkLINkUn9U2s0aTsqvr3", title: "Long-form example 1" },
-    { cat: "talking",  id: "1fFqE_bC4EFJJ9UMfeVKLdMftWcn8ab9d", title: "Long-form example 2" },
-    { cat: "podcast",  id: "1SrEHvDjJhRkN20wiUjQ9NGsfms02v6av", title: "Podcast episode" },
-    { cat: "faceless", id: "1YghqEDX7Fj3-EPuspzf0zRdQA84t-CwN", title: "AI cartoon narration" },
-    { cat: "gaming",   id: "1SwV8N-vCJy4q4ne60NNQk0-6aTLk-ibl", title: "Gaming video" },
-  ],
-};
+async function loadVideos() {
+  const data = await (await fetch("videos.json", { cache: "no-cache" })).json();
+  CATEGORIES = data.categories;
+  const live = data.videos.filter((v) => !v.archived);
+  VIDEOS = {
+    long: live.filter((v) => v.format === "long"),
+    short: live.filter((v) => v.format === "short"),
+    archived: DEV ? data.videos.filter((v) => v.archived) : [],
+  };
+}
 
 /* ============================================================ */
 const $ = (s, r = document) => r.querySelector(s);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const state = { format: "long" };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const catOf = (v) => CATEGORIES[v.cat] || { name: v.cat, color: "var(--dim)" };
 
 const thumb = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
 const preview = (id) => `https://drive.google.com/file/d/${id}/preview`;
 const view = (id) => `https://drive.google.com/file/d/${id}/view`;
-
-function catsIn(format) {
-  const counts = {};
-  VIDEOS[format].forEach((v) => (counts[v.cat] = (counts[v.cat] || 0) + 1));
-  return Object.entries(counts);
-}
 
 /* ---------- work: grouped by format ---------- */
 const GROUPS = [
   { format: "long",  title: "Long-form",  blurb: "Horizontal edits for YouTube channels" },
   { format: "short", title: "Short-form", blurb: "Vertical edits for YouTube Shorts (also used on Reels and TikTok)" },
 ];
+if (DEV) GROUPS.push({ format: "archived", title: "Archived", blurb: "Only visible locally. Unarchive a video in the admin to put it back on the site." });
 
 function setFormat(format) {
   state.format = format;
@@ -89,23 +59,37 @@ function renderChips() {
   });
 }
 
+function grid(list, format) {
+  const el = document.createElement("div");
+  el.className = `grid ${format}`;
+  list.forEach((v) => el.appendChild(card(v)));
+  return el;
+}
+
 function renderGroups() {
   const root = $("#groups");
   root.innerHTML = "";
   const g = GROUPS.find((x) => x.format === state.format);
-  const list = VIDEOS[g.format];
   const sec = document.createElement("div");
   sec.className = "group";
   sec.innerHTML = `<p class="group-blurb">${g.blurb}</p>`;
-  const grid = document.createElement("div");
-  grid.className = `grid ${g.format}`;
-  list.forEach((v) => grid.appendChild(card(v, g.format)));
-  sec.appendChild(grid);
+  if (g.format === "archived") {
+    // archived mixes both formats, so show each in its own grid
+    for (const f of GROUPS.filter((x) => x.format !== "archived")) {
+      const list = VIDEOS.archived.filter((v) => v.format === f.format);
+      if (!list.length) continue;
+      sec.insertAdjacentHTML("beforeend", `<p class="group-blurb"><b>${f.title}</b></p>`);
+      sec.appendChild(grid(list, f.format));
+    }
+    if (!VIDEOS.archived.length) sec.insertAdjacentHTML("beforeend", `<p class="group-blurb">Nothing archived.</p>`);
+  } else {
+    sec.appendChild(grid(VIDEOS[g.format], g.format));
+  }
   root.appendChild(sec);
 }
 
-function card(v, format) {
-  const c = CATEGORIES[v.cat];
+function card(v) {
+  const c = catOf(v);
   const el = document.createElement("button");
   el.type = "button";
   el.className = "card";
@@ -116,14 +100,15 @@ function card(v, format) {
     <div class="poster">
       <img alt="" loading="lazy" src="${thumb(v.id)}" referrerpolicy="no-referrer" />
     </div>
-    <p class="card-title">${v.title}</p>
-    <p class="card-row">${c.name}</p>`;
+    <p class="card-title">${esc(v.title)}</p>
+    <p class="card-row">${esc(c.name)}</p>`;
   const img = el.querySelector("img");
   img.addEventListener("error", () => img.remove());
   attachHoverPreview(el, v);
-  el.addEventListener("click", () => openVideo(v, format));
+  el.addEventListener("click", () => openVideo(v));
   return el;
 }
+
 
 /* ---------- hover previews ----------
    Put a short muted clip at assets/previews/<drive-id>.mp4
@@ -169,13 +154,14 @@ function attachHoverPreview(el, v) {
 
 /* ---------- modal ---------- */
 const modal = $("#modal");
-function openVideo(v, format) {
+function openVideo(v) {
+  const short = v.format === "short";
   $("#modalTitle").textContent = v.title;
-  $("#modalCat").textContent = `${CATEGORIES[v.cat].name}, ${format === "short" ? "short-form" : "long-form"}`;
+  $("#modalCat").textContent = `${catOf(v).name}, ${short ? "short-form" : "long-form"}`;
   $("#modalOpen").href = view(v.id);
   const p = $("#player");
-  p.className = `player ${format === "short" ? "vertical" : "wide"}`;
-  p.innerHTML = `<iframe src="${preview(v.id)}" title="${v.title}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  p.className = `player ${short ? "vertical" : "wide"}`;
+  p.innerHTML = `<iframe src="${preview(v.id)}" title="${esc(v.title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
   modal.showModal();
 }
 function closeVideo() { modal.close(); }
@@ -201,5 +187,6 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: "-45% 0px -50% 0px" });
 ["work", "services", "about"].forEach((id) => io.observe(document.getElementById(id)));
 
-renderChips();
-renderGroups();
+loadVideos()
+  .then(() => { renderChips(); renderGroups(); })
+  .catch(() => { $("#groups").innerHTML = `<p class="group-blurb">Couldn't load the videos. Please refresh the page.</p>`; });

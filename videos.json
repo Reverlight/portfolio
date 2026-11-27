@@ -1,0 +1,39 @@
+{
+  "categories": {
+    "talking": { "name": "Talking head", "color": "var(--c-talking)" },
+    "faceless": { "name": "Faceless", "color": "var(--c-faceless)" },
+    "ugc": { "name": "UGC ads", "color": "var(--c-ugc)" },
+    "meta": { "name": "Meta ads", "color": "var(--c-meta)" },
+    "podcast": { "name": "Podcast", "color": "var(--c-podcast)" },
+    "motion": { "name": "Motion graphics", "color": "var(--c-motion)" },
+    "car": { "name": "Car edits", "color": "var(--c-car)" },
+    "vsl": { "name": "VSL UGC", "color": "var(--c-vsl)" },
+    "gaming": { "name": "Gaming", "color": "var(--c-gaming)" }
+  },
+  "videos": [
+    { "format": "long", "cat": "talking", "id": "1BcAZtYtA-EolpbRp1FPkK6-d6Bbw2gqS", "title": "Talking head long-form" },
+    { "format": "long", "cat": "talking", "id": "14Tmfhw9mNcnwDkLINkUn9U2s0aTsqvr3", "title": "Long-form example 1" },
+    { "format": "long", "cat": "talking", "id": "1fFqE_bC4EFJJ9UMfeVKLdMftWcn8ab9d", "title": "Long-form example 2" },
+    { "format": "long", "cat": "podcast", "id": "1SrEHvDjJhRkN20wiUjQ9NGsfms02v6av", "title": "Podcast episode" },
+    { "format": "long", "cat": "faceless", "id": "1YghqEDX7Fj3-EPuspzf0zRdQA84t-CwN", "title": "AI cartoon narration", "archived": true },
+    { "format": "long", "cat": "gaming", "id": "1SwV8N-vCJy4q4ne60NNQk0-6aTLk-ibl", "title": "Gaming video" },
+    { "format": "short", "cat": "talking", "id": "1WpcgGln2euytrUNKoQx7dLABxDVSPrSO", "title": "Content creation advice" },
+    { "format": "short", "cat": "talking", "id": "1hyDlO08PuQ76V9HrI0igsGbMLBDGOiWS", "title": "Private investigator career advice" },
+    { "format": "short", "cat": "talking", "id": "1xBbpjhYJSrppZIBzB4yMxmdHlAxL70bN", "title": "Talking head, example 3" },
+    { "format": "short", "cat": "talking", "id": "1CHbfaVKG7CgKbGLLTgsf9IHSfEAES5Tu", "title": "Talking head, example 4" },
+    { "format": "short", "cat": "faceless", "id": "1krodsDShRD9lS9wnfNxsqHHxRab9uFGP", "title": "History video" },
+    { "format": "short", "cat": "faceless", "id": "1Citi-d1f4V5nEzpghklTbXWIaeXTKZ1o", "title": "Educational self-development" },
+    { "format": "short", "cat": "faceless", "id": "1iOMq4eh2nKbBRMZeWeR3K_ztFl9jsVGj", "title": "AI avatar tech video 1" },
+    { "format": "short", "cat": "faceless", "id": "1n65Gz27RY8IKgSerF7EomZGvE6G7eVP2", "title": "AI avatar tech video 2" },
+    { "format": "short", "cat": "ugc", "id": "1IXGAb9pBPk-YadQS6J6xpms2Rf3usp9j", "title": "UGC ad" },
+    { "format": "short", "cat": "ugc", "id": "1IxLipw5VW9x-taJDAWb5BaRFNbr56l8I", "title": "UGC AI video" },
+    { "format": "short", "cat": "ugc", "id": "1yF4tpUOiS0FKrRaotdh2d2Z4wHp3xdjt", "title": "AI bag ad" },
+    { "format": "short", "cat": "meta", "id": "1YEBV5shDXoyKeYTy7CCChG4ScIRGB8tD", "title": "Heart pills ad" },
+    { "format": "short", "cat": "podcast", "id": "1xRJT9__DJQ-B2cwX83sIHZVJqoqvX1VN", "title": "Podcast clip" },
+    { "format": "short", "cat": "motion", "id": "1nTAdjIgklrOZ50r-dTXBtNIOKwyhc6bE", "title": "Motion graphics reel" },
+    { "format": "short", "cat": "car", "id": "1dyg9EwF199SjzgKlyF5LyyWT38XzznYs", "title": "Car edit" },
+    { "format": "short", "cat": "vsl", "id": "148wP2hF9nUGVlqcmt42p1Bb0POnIdtOO", "title": "VSL UGC" },
+    { "format": "short", "cat": "gaming", "id": "1uzPsjSJBSAKvM4wkCuxXhf2XnIOjYYvw", "title": "Minecraft edit", "archived": true },
+    { "format": "short", "cat": "gaming", "id": "152-ioMx1vfwjp3XLwC5OVk0JliW8Sndr", "title": "Vintage Story edit", "archived": true }
+  ]
+}
