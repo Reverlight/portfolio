@@ -7,7 +7,7 @@ All videos live in the `VIDEOS` list at the top of `app.js`. To add one, copy a 
 
 ## Run locally
 ```
-python3 -m http.server 8000
+node tools/dev-server.mjs
 ```
 then open http://localhost:8000
 
@@ -17,12 +17,22 @@ then open http://localhost:8000
 3. Build command: leave empty. Publish directory: `.`
 4. Create. (Or use **New → Blueprint** — `render.yaml` is included.)
 
-## Hover previews (optional)
-Put a short muted MP4 in `assets/previews/`, named after the video's Drive id, e.g.
-`assets/previews/1WpcgGln2euytrUNKoQx7dLABxDVSPrSO.mp4`. It plays when someone hovers the card.
+## Hover previews
+Each card plays a 3-second muted clip from `assets/previews/<drive-id>.mp4` when hovered, like on YouTube.
 Cards without a preview file just show the thumbnail.
 
-Make one with ffmpeg (3 seconds starting at 0:05, 360px wide, no audio):
+Easiest way: run the local server, which adds a **Previews** button (bottom-left, local only)
+that lists videos without a preview and generates them with one click:
 ```
-ffmpeg -ss 5 -t 3 -i input.mp4 -vf "scale=360:-2,fps=24" -an -c:v libx264 -crf 28 -preset veryfast -movflags +faststart -pix_fmt yuv420p 1WpcgGln2euytrUNKoQx7dLABxDVSPrSO.mp4
+node tools/dev-server.mjs
 ```
+then open http://localhost:8000. The button never appears on the live site.
+
+Or from the command line, after adding videos to `app.js` (needs ffmpeg on PATH):
+```
+node tools/make-previews.mjs
+```
+It reads the clip straight from Google Drive, so nothing is downloaded in full.
+Shorts start at 0:01 and long-form at 0:20. To pick a different moment for one video,
+add it to `START_OVERRIDES` in the script and run `node tools/make-previews.mjs <drive-id>`.
+Use `--force` to redo all previews.

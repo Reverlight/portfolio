@@ -48,7 +48,7 @@ const VIDEOS = {
 /* ============================================================ */
 const $ = (s, r = document) => r.querySelector(s);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const state = { format: "short" };
+const state = { format: "long" };
 
 const thumb = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
 const preview = (id) => `https://drive.google.com/file/d/${id}/preview`;
@@ -62,8 +62,8 @@ function catsIn(format) {
 
 /* ---------- work: grouped by format ---------- */
 const GROUPS = [
-  { format: "short", title: "Short-form", blurb: "Vertical edits for Reels, Shorts and TikTok" },
-  { format: "long",  title: "Long-form",  blurb: "Horizontal edits for YouTube" },
+  { format: "long",  title: "Long-form",  blurb: "Horizontal edits for YouTube channels" },
+  { format: "short", title: "Short-form", blurb: "Vertical edits for YouTube Shorts (also used on Reels and TikTok)" },
 ];
 
 function setFormat(format) {
@@ -109,6 +109,7 @@ function card(v, format) {
   const el = document.createElement("button");
   el.type = "button";
   el.className = "card";
+  el.dataset.id = v.id;
   el.style.setProperty("--c", c.color);
   el.setAttribute("aria-label", `Play ${v.title} (${c.name})`);
   el.innerHTML = `
@@ -131,22 +132,32 @@ const canHover = window.matchMedia("(hover: hover)").matches;
 function attachHoverPreview(el, v) {
   if (!canHover || reduceMotion) return;
   const poster = el.querySelector(".poster");
-  let vid = null, failed = false;
-  const start = () => {
+  let vid = null, bar = null, failed = false, timer = null;
+  const tick = () => {
+    if (!vid || vid.paused) return;
+    bar.style.transform = `scaleX(${vid.duration ? vid.currentTime / vid.duration : 0})`;
+    requestAnimationFrame(tick);
+  };
+  const play = () => {
     if (failed) return;
     if (!vid) {
       vid = document.createElement("video");
       Object.assign(vid, { muted: true, loop: true, playsInline: true, preload: "auto" });
       vid.className = "hover-preview";
       vid.src = `assets/previews/${v.id}.mp4`;
-      vid.addEventListener("error", () => { failed = true; vid.remove(); vid = null; });
-      vid.addEventListener("playing", () => poster.classList.add("previewing"));
-      poster.appendChild(vid);
+      vid.addEventListener("error", () => { failed = true; vid.remove(); bar.remove(); vid = null; });
+      vid.addEventListener("playing", () => { poster.classList.add("previewing"); tick(); });
+      bar = document.createElement("span");
+      bar.className = "preview-bar";
+      poster.append(vid, bar);
     }
     vid.currentTime = 0;
     vid.play().catch(() => {});
   };
+  // short delay like YouTube, so sweeping the mouse across the grid doesn't start everything
+  const start = () => { clearTimeout(timer); timer = setTimeout(play, 250); };
   const stop = () => {
+    clearTimeout(timer);
     poster.classList.remove("previewing");
     if (vid) vid.pause();
   };
