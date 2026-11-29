@@ -1,0 +1,40 @@
+HOW TO RUN THE LOCAL SITE + ADMIN
+=================================
+
+1. Open PowerShell in the site folder:
+
+   cd "D:\work\video editing\portfolio\site"
+
+2. Start the local server:
+
+   node tools/dev-server.mjs
+
+3. Open in your browser:
+
+   Site:   http://localhost:8000
+   Admin:  http://localhost:8000/admin
+
+4. Make your changes in the admin (add, rename, reorder, archive, remove).
+   They save to videos.json right away. Hover previews for new videos
+   are generated automatically.
+
+5. Stop the server: press Ctrl+C in the PowerShell window.
+
+6. Publish the changes to artemjheleznov.com:
+
+   git add -A
+   git commit -m "Update videos"
+   git push
+
+   The live site updates about a minute after the push.
+
+
+NOTES
+-----
+- Needs Node.js and ffmpeg installed (both already are on this PC).
+- Archived videos are hidden on the live site; you only see them locally
+  in the "Archived" tab.
+- Each Google Drive video must be shared as "Anyone with the link -> Viewer",
+  otherwise it won't play or get a preview.
+- If port 8000 is busy, run on another port:
+    $env:PORT=8080; node tools/dev-server.mjs
